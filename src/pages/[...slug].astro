@@ -9,8 +9,8 @@ const routes:Array<{slug:string|undefined;kind:string;item?:typeof services[numb
 return routes.map(route=>({params:{slug:route.slug},props:{kind:route.kind,item:route.item}}))
 }
 const {kind,item}=Astro.props as {kind:string;item?:typeof services[number]|typeof projects[number]};const service=kind==='service'?item as typeof services[number]:services[0];const project=kind==='project'?item as typeof projects[number]:projects[0];
-const title=service?.title||project?.title||({home:'Building Infrastructure. Connecting Communities.',about:'About MTX',services:'Potential Services',projects:'Project Examples',safety:'Safety & Quality',careers:'Careers',contact:'Contact MTX',policy:'Privacy Policy Draft',terms:'Terms of Use Draft'}[kind]||'MTX');
-const desc=service?.description||project?.summary||'A private-review website concept. Company information and service descriptions are provisional.';
+const title=kind==='service'?service.title:kind==='project'?project.title:({home:'Building Infrastructure. Connecting Communities.',about:'About MTX',services:'Potential Services',projects:'Project Examples',safety:'Safety & Quality',careers:'Careers',contact:'Contact MTX',policy:'Privacy Policy Draft',terms:'Terms of Use Draft'}[kind]||'MTX');
+const desc=kind==='service'?service.description:kind==='project'?project.summary:'A website concept for potential commercial construction and telecommunications services. Company information and service descriptions are provisional.';
 const hero=service?.image||project?.image||'https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=2000&q=85';
 const current=kind==='service'?'/services/':kind==='project'?'/projects/':kind==='home'?'/':'/'+(kind==='policy'?'privacy':kind)+'/';
 ---
