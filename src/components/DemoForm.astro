@@ -1,0 +1,20 @@
+---
+const {kind='contact',heading='Send an inquiry'}=Astro.props;
+---
+<form data-demo-form class="space-y-5">
+<p role="status" aria-live="polite" data-form-status class="border-l-2 border-orange bg-orange/5 p-4 text-sm leading-6 text-slate-700">Demo form: no information is sent or stored. This page is not connected to email.</p>
+<input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" class="absolute -left-[9999px]"/>
+<h2 class="display text-3xl text-navy">{heading}</h2><div class="grid gap-4 sm:grid-cols-2">
+<label class="field">Full name *<input name="name" autocomplete="name" required maxlength="100"/></label>
+{kind!=='career'&&<label class="field">Company<input name="company" autocomplete="organization" maxlength="120"/></label>}
+<label class="field">Email address *<input type="email" name="email" autocomplete="email" required maxlength="254"/></label><label class="field">Phone<input type="tel" name="phone" autocomplete="tel" maxlength="32"/></label>
+{kind==='career'?<label class="field">Area of interest *<select name="interest" required><option value="">Choose an area</option><option>Construction</option><option>Telecommunications</option><option>Project coordination</option><option>Other</option></select></label>:<label class="field">Service of interest<select name="service"><option value="">Select a service</option><option>General Construction</option><option>Telecommunications</option><option>Tower Services</option><option>Directional Drilling</option><option>Underground Utilities</option><option>Concrete</option><option>Site Development</option><option>Education</option><option>Not sure</option></select></label>}
+{kind==='quote'&&<><label class="field">Project location<input name="location" maxlength="160"/></label><label class="field">Estimated timeline<select name="timeline"><option value="">Choose a timeframe</option><option>As soon as possible</option><option>Within 3 months</option><option>3–6 months</option><option>6+ months</option><option>Planning only</option></select></label><label class="field">Estimated budget (optional)<select name="budget"><option>Not yet determined</option><option>Under $25,000</option><option>$25,000–$100,000</option><option>$100,000–$500,000</option><option>$500,000+</option></select></label></>}
+{kind==='career'&&<label class="field">Relevant experience<input name="experience" maxlength="240"/></label>}
+{kind==='contact'&&<label class="field">Subject<input name="subject" maxlength="140"/></label>}
+</div><label class="field">{kind==='quote'?'Project description':kind==='career'?'Additional message':'Message'} *<textarea name="message" rows="5" maxlength="3000" required></textarea></label>
+{kind==='quote'&&<label class="flex items-start gap-3 text-sm text-slate-600"><input type="checkbox" required class="mt-1 accent-orange"/>I understand this demo form does not transmit or store my information. *</label>}
+<button class="btn primary" type="submit">Submit demo request ↗</button><div data-form-success tabindex="-1" role="status" class="hidden border border-green-300 bg-green-50 p-4 text-sm text-green-900"><strong>Demo complete.</strong> No email was sent and no information left this page.</div></form>
+<script>
+document.querySelectorAll<HTMLFormElement>('[data-demo-form]').forEach(form=>form.addEventListener('submit',event=>{event.preventDefault();if(!form.reportValidity())return;const honeypot=form.querySelector<HTMLInputElement>('[name="_honey"]');if(honeypot?.value)return;const success=form.querySelector<HTMLElement>('[data-form-success]');success?.classList.remove('hidden');const status=form.querySelector<HTMLElement>('[data-form-status]');if(status)status.textContent='Demo submission complete. Nothing was sent or stored.';success?.focus()}));
+</script>

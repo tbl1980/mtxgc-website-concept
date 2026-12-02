@@ -1,0 +1,6 @@
+{
+  "name":"mtxgc-website-concept","private":true,"type":"module","version":"1.0.0",
+  "scripts":{"dev":"astro dev","check":"astro check","build":"astro build","preview":"astro preview"},
+  "dependencies":{"@astrojs/sitemap":"^3.5.1","@tailwindcss/vite":"^4.1.17","@lucide/astro":"^1.86.0","astro":"^7.4.14","tailwindcss":"^4.1.17"},
+  "devDependencies":{"@astrojs/check":"^0.9.4","typescript":"^5.9.3"}
+}
