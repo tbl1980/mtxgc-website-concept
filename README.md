@@ -1,8 +1,8 @@
 # MTX General Contractors - Website Concept
 
-A publicly accessible website concept for MTX General Contractors, LLC, hosted on GitHub Pages for design review. The site demonstrates a premium industrial brand direction, possible commercial construction and telecommunications service content, and local-only demo inquiry forms.
+A public website preview for MTX General Contractors, hosted on GitHub Pages. It presents owner-confirmed capabilities, crew capacity, experience, and service area, with local-only demo inquiry forms.
 
-> **Concept status:** This public preview is not an MTX-approved production site. Company details, service scope, history, operating area, values, credentials, and project content remain unconfirmed. Portfolio examples are illustrative only.
+> **Preview status:** Owners provided the company description, core capabilities, crew counts, customer experience, and lower-48 service area shown here. Contact details and credentials still need confirmation. Portfolio cards use illustrative stock imagery and are not MTX projects.
 
 ## Stack
 
@@ -40,7 +40,7 @@ public/         Favicon and crawler directives
 
 ## Update company information
 
-Start with `src/data/site.ts`. Update the legal/display name, verified contact details, brand palette, service area, social accounts, SEO settings, and feature toggles there. Do not invent or publish missing values. Empty phone/email/address values are intentionally shown as pending confirmation.
+Start with `src/data/site.ts`. The display name, company description, core capabilities, crew capacity, customer sectors, and lower-48 service area are based on answers from the owners. Phone, email, street address, hours, credentials, and social accounts remain blank until MTX provides them.
 
 ### Replace the logo and colors
 
@@ -83,12 +83,12 @@ Page titles, descriptions, canonical URLs, and Open Graph tags are set through `
 
 ## Before production
 
-- Confirm legal/display name, logo, brand colors, and approved company description.
-- Confirm actual services, qualifications, service area, and typical applications.
+- Confirm the legal entity form (not provided), logo, and brand colors; the owners supplied the display name and company description.
+- Confirm credentials, project references, and any additional qualifications or service limitations.
 - Approve values, safety/quality statements, policies, and any credentials.
 - Provide verified phone, email, address, hours, social profiles, and privacy contact.
 - Provide approved leadership and career content; confirm open positions.
-- Replace all sample portfolio entries with verified, publishable projects and images.
+- Replace sample portfolio cards with MTX-approved project details, photos, and videos before presenting them as completed work.
 - Review FormSubmit or an alternative, authorize the recipient, and approve form/privacy behavior.
 - Obtain legal review of the privacy policy and terms draft.
 - Decide whether the concept's noindex/robots settings should change for production.
