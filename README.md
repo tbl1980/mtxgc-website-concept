@@ -6,7 +6,7 @@ A private-review website concept for MTX General Contractors, LLC. The site demo
 
 ## Stack
 
-- Astro 7 static site generation with automated check/build workflow in GitHub Actions
+- Astro 7 static site generation with automated type, browser, and production build checks in GitHub Actions
 - TypeScript
 - Tailwind CSS 4 through the official Vite plugin
 - Lucide icons through `@lucide/astro`
