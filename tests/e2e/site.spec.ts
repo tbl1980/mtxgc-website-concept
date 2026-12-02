@@ -96,9 +96,10 @@ test('key pages have no browser errors and their images load', async ({ page }) 
     const images = await page.locator('img').all();
     for (const image of images) {
       await image.scrollIntoViewIfNeeded();
+      const imageSrc = await image.getAttribute('src');
       await expect.poll(
         () => image.evaluate((element: HTMLImageElement) => element.complete && element.naturalWidth > 0),
-        { timeout: 20000 }
+        { timeout: 20000, message: 'Image failed to load: ' + imageSrc }
       ).toBe(true);
     }
   }
