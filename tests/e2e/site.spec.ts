@@ -2,9 +2,9 @@ import { test, expect } from '@playwright/test';
 
 const routes = [
   '/', '/about/', '/services/', '/projects/', '/safety/', '/careers/', '/contact/', '/privacy/', '/terms/',
-  '/services/general-construction/', '/services/telecommunications-infrastructure/', '/services/communication-tower-services/',
-  '/services/directional-drilling/', '/services/underground-utilities/', '/services/concrete-construction/',
-  '/services/site-development/', '/services/educational-infrastructure/',
+  '/services/telecommunications-infrastructure/', '/services/communication-tower-services/',
+  '/services/civil-foundation-work/', '/services/general-construction/', '/services/mep-services/',
+  '/services/site-development/', '/services/comprehensive-building-services/', '/services/wireless-infrastructure/',
   '/projects/tower-site-concept/', '/projects/commercial-foundation-concept/',
   '/projects/directional-boring-concept/', '/projects/school-site-concept/'
 ];
@@ -23,7 +23,7 @@ test('desktop service menu opens and links to an individual service', async ({ p
   await page.goto('/');
   const servicesLink = page.getByRole('navigation', { name: 'Main navigation' }).getByRole('link', { name: 'Services' });
   await servicesLink.hover();
-  await expect(page.getByRole('link', { name: 'General Construction' }).first()).toBeVisible();
+  await expect(page.getByRole('link', { name: 'General Contracting & Commercial Build-Outs' }).first()).toBeVisible();
 });
 
 test('mobile navigation opens and follows a page link', async ({ page }) => {
