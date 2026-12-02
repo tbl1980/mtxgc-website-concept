@@ -1,19 +1,13 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';import DemoForm from '../components/DemoForm.astro';import {services,projects,industries,faqs} from '../data/site';import {ArrowUpRight,RadioTower,Drill,HardHat} from '@lucide/astro';
+export function getStaticPaths(){
 const routes:Array<{slug:string|undefined;kind:string;item?:typeof services[number]|typeof projects[number]}>=[
-{slug:undefined,kind:'home'},
-{slug:'about',kind:'about'},
-{slug:'services',kind:'services'},
-{slug:'projects',kind:'projects'},
-{slug:'safety',kind:'safety'},
-{slug:'careers',kind:'careers'},
-{slug:'contact',kind:'contact'},
-{slug:'privacy',kind:'policy'},
-{slug:'terms',kind:'terms'},
+{slug:undefined,kind:'home'},{slug:'about',kind:'about'},{slug:'services',kind:'services'},{slug:'projects',kind:'projects'},{slug:'safety',kind:'safety'},{slug:'careers',kind:'careers'},{slug:'contact',kind:'contact'},{slug:'privacy',kind:'policy'},{slug:'terms',kind:'terms'},
 ...services.map(service=>({slug:'services/'+service.slug,kind:'service',item:service})),
 ...projects.map(project=>({slug:'projects/'+project.slug,kind:'project',item:project}))
 ];
-export function getStaticPaths(){return routes.map(route=>({params:{slug:route.slug},props:{kind:route.kind,item:route.item}}))}
+return routes.map(route=>({params:{slug:route.slug},props:{kind:route.kind,item:route.item}}))
+}
 const {kind,item}=Astro.props as {kind:string;item?:typeof services[number]|typeof projects[number]};const service=kind==='service'?item as typeof services[number]:services[0];const project=kind==='project'?item as typeof projects[number]:projects[0];
 const title=service?.title||project?.title||({home:'Building Infrastructure. Connecting Communities.',about:'About MTX',services:'Potential Services',projects:'Project Examples',safety:'Safety & Quality',careers:'Careers',contact:'Contact MTX',policy:'Privacy Policy Draft',terms:'Terms of Use Draft'}[kind]||'MTX');
 const desc=service?.description||project?.summary||'A private-review website concept. Company information and service descriptions are provisional.';
