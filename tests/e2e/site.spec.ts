@@ -54,6 +54,8 @@ test('contact form validates and confirms locally without sending', async ({ pag
   });
   await page.goto('/contact/');
   const form = page.locator('form[data-demo-form]').first();
+  await form.getByRole('button', { name: 'Submit demo request' }).click();
+  expect(await form.locator(':invalid').count()).toBeGreaterThan(0);
   await form.locator('[name="name"]').fill('Example visitor');
   await form.locator('[name="email"]').fill('visitor@example.com');
   await form.locator('[name="message"]').fill('This is a demonstration inquiry.');
@@ -71,4 +73,34 @@ test('layout has no horizontal overflow at phone, tablet, and desktop widths', a
     const widths = await page.evaluate(() => ({ viewport: window.innerWidth, document: document.documentElement.scrollWidth }));
     expect(widths.document, 'horizontal overflow at ' + width + 'px').toBeLessThanOrEqual(widths.viewport);
   }
+});
+
+test('FAQ disclosure and keyboard skip link work', async ({ page }) => {
+  await page.goto('/contact/');
+  const faq = page.locator('details').first();
+  await faq.locator('summary').click();
+  await expect(faq).toHaveAttribute('open', '');
+  const skip = page.locator('a[href="#main"]');
+  await skip.focus();
+  await expect(skip).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(page.locator('#main')).toBeInViewport();
+});
+
+test('key pages have no browser errors and their images load', async ({ page }) => {
+  const errors: string[] = [];
+  page.on('pageerror', error => errors.push(error.message));
+  page.on('console', message => { if (message.type() === 'error') errors.push(message.text()); });
+  for (const route of ['/', '/services/', '/projects/', '/contact/']) {
+    await page.goto(route, { waitUntil: 'domcontentloaded' });
+    const images = await page.locator('img').all();
+    for (const image of images) {
+      await image.scrollIntoViewIfNeeded();
+      await expect.poll(
+        () => image.evaluate((element: HTMLImageElement) => element.complete && element.naturalWidth > 0),
+        { timeout: 20000 }
+      ).toBe(true);
+    }
+  }
+  expect(errors).toEqual([]);
 });
