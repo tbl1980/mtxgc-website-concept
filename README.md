@@ -6,7 +6,7 @@ A private-review website concept for MTX General Contractors, LLC. The site demo
 
 ## Stack
 
-- Astro 7 static site generation
+- Astro 7 static site generation with automated check/build workflow in GitHub Actions
 - TypeScript
 - Tailwind CSS 4 through the official Vite plugin
 - Lucide icons through `@lucide/astro`
@@ -48,15 +48,15 @@ The current wordmark is a provisional typographic mark in `src/components/SiteHe
 
 ### Add, edit, or disable services
 
-Edit `src/data/services.ts`. Each service is generated into an individual page at `/services/<slug>/`. The overview uses the same central data. Remove the entry to remove its route and card; update `src/data/site.ts` navigation if the menu should change. Check all related service links after changing slugs.
+Edit the `services` array in `src/data/site.ts`. Each service is generated into an individual page at `/services/<slug>/`. The overview uses the same central data. Remove the entry to remove its route and card; update `src/data/site.ts` navigation if the menu should change. Check all related service links after changing slugs.
 
 ### Add completed projects
 
-Edit `src/data/projects.ts`. Replace every illustrative entry with an MTX-approved project name, description, scope, location, date, category, and image. Remove the `Illustrative` badge only after the project content is verified and approved for publication. Never imply stock photos show MTX staff or work. The project filter options are generated from the categories in this file.
+Edit the `projects` array in `src/data/site.ts`. Replace every illustrative entry with an MTX-approved project name, description, scope, location, date, category, and image. Remove the `Illustrative` badge only after the project content is verified and approved for publication. Never imply stock photos show MTX staff or work. The project filter options are generated from the categories in this file.
 
 ### Contact details and optional pages
 
-Contact details, social media, and feature visibility are centralized in `src/data/site.ts`. Hidden leadership, social, map, safety-record, and certification sections should only be enabled after MTX provides approved content. Careers currently lists no openings; add job listings only after they are confirmed.
+Contact details, service and project records, and navigation are centralized in `src/data/site.ts`. Leadership, social, map, safety-record, and certification details are intentionally shown as pending until MTX provides approved content. Careers currently lists no openings; add job listings only after they are confirmed.
 
 ## Forms: demonstration mode only
 
