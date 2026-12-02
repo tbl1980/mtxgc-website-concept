@@ -1,8 +1,8 @@
 # MTX General Contractors - Website Concept
 
-A private-review website concept for MTX General Contractors, LLC. The site demonstrates a premium industrial brand direction, possible commercial construction and telecommunications service content, and local-only demo inquiry forms.
+A publicly accessible website concept for MTX General Contractors, LLC, hosted on GitHub Pages for design review. The site demonstrates a premium industrial brand direction, possible commercial construction and telecommunications service content, and local-only demo inquiry forms.
 
-> **Concept status:** Company details, service scope, history, operating area, values, credentials, and project content are unconfirmed. Portfolio examples are illustrative only. Do not publish this site or treat its content as MTX-approved until the company reviews it.
+> **Concept status:** This public preview is not an MTX-approved production site. Company details, service scope, history, operating area, values, credentials, and project content remain unconfirmed. Portfolio examples are illustrative only.
 
 ## Stack
 
@@ -93,11 +93,11 @@ Page titles, descriptions, canonical URLs, and Open Graph tags are set through `
 - Obtain legal review of the privacy policy and terms draft.
 - Decide whether the concept's noindex/robots settings should change for production.
 - Run build, accessibility, responsive, image, navigation, and form acceptance checks again.
-- Separately authorize any hosting, publication, DNS, domain, or email changes; none are in scope here.
+- Any custom domain, DNS, live email/form integration, or indexing changes require separate setup and review.
 
 ## GitHub
 
-The repository is private and this implementation is intended for review. To commit future local changes:
+GitHub Pages is set to use GitHub Actions. A push to `main` runs `.github/workflows/deploy-pages.yml`, builds the Astro site, and publishes `dist/`. The live concept preview is [https://tbl1980.github.io/mtxgc-website-concept/](https://tbl1980.github.io/mtxgc-website-concept/). To commit future local changes:
 
 ```sh
 git add .
